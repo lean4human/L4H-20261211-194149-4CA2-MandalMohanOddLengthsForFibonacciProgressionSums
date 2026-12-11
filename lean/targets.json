@@ -24,6 +24,30 @@
           "value": "解决此题可以确定，对每个符合条件的等差下标数列，是否有无穷多个奇数长度能够整除相应的斐波那契和。"
         }
       },
+      "review": {
+        "boundary_cases": "Offset zero and step five are allowed. Step eight is excluded by the divisibility premise and smaller steps are excluded by the lower bound. A witness above a natural bound is positive, and admitting length one leaves infinitude unchanged.",
+        "correspondence": {
+          "conclusion": "For each admissible pair and each natural bound, the target requires an odd length exceeding that bound that divides the sum of the first terms of the progression up to that length.",
+          "correspondence": "A set of positive integer lengths is infinite exactly when it is unbounded. Increasing each zero-based summation index by one gives the consecutive indices from one through the length and preserves the order of divisor and dividend.",
+          "definitions": "The introduction defines the ordinary Fibonacci sequence with initial terms zero and one and each following term the sum of its previous two terms. The target uses the corresponding Mathlib natural Fibonacci function.",
+          "hypotheses": "Corollary One dot Five supplies the nonnegative integer offset. The remark requires an integer step of at least five and excludes multiples of four. The target carries these requirements through the natural domain and the two step premises.",
+          "reviewer": "site-review-6loRa8lonj3_bBHJYMHVeqFn4Glf81KD3G-uPFgmGyE",
+          "scope": "The assertion covers the full question of Mandal and Mohan, with the offset and step fixed separately for each application of unboundedness. The fixed Trureturing theorems establish the offset-zero, step-five specialization.",
+          "source_statement": "Remark One dot Six follows Corollary One dot Five on page two of the first version. It asks for infinitely many odd lengths that divide the sum of Fibonacci terms indexed by each eligible arithmetic progression."
+        },
+        "dependencies": "The target imports Mathlib and uses natural arithmetic and divisibility, oddness, the ordinary natural Fibonacci sequence and finite range sums. The statement itself has no dependency on a proof of the step-five specialization.",
+        "domains": "The offset, step, bound, summation index and length are Lean natural numbers. The step premises and the strict bound implement the integer restrictions of the article, and every Fibonacci index and summand is nonnegative.",
+        "evidence": {
+          "audit_sha256": "87aa44d95e6ba044c83113ed07e24f0b66391aeb6208cac2f100912fdf1abf26",
+          "owner_pull_request": 1,
+          "proposal_sha256": "11f10f4f8a0bb62f8fccd2ea9d57593f960be69c28770a1529d11a922aba3580"
+        },
+        "nonvacuity": "Offset zero and step five meet both step conditions. For any eligible parameters the strict bound requires lengths above every prescribed threshold, so any fixed finite collection of divisibility examples is insufficient.",
+        "preparer": "site-publication-78355356f8fc0e8e3a014e1bf579479a7742671e",
+        "reviewer": "site-review-6loRa8lonj3_bBHJYMHVeqFn4Glf81KD3G-uPFgmGyE",
+        "source_sha256": "4eb46c35d5a9f6ed20b28f7deb02927ba8fa5e7366a6bfb83425a8fe95a782fc",
+        "target_digest": "17746daea305d68fd3510dd0677c944330920290717110ab728ab0299021fbe1"
+      },
       "source": {
         "authors": [
           "Sagar Mandal",
@@ -35,7 +59,7 @@
         "revision": "78355356f8fc0e8e3a014e1bf579479a7742671e",
         "sha256": "4eb46c35d5a9f6ed20b28f7deb02927ba8fa5e7366a6bfb83425a8fe95a782fc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "17746daea305d68fd3510dd0677c944330920290717110ab728ab0299021fbe1"
     }
   }

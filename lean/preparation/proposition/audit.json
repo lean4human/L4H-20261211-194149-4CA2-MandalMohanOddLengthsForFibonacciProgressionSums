@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Offset zero and step five are admitted, step eight fails the second premise, and every step below five fails the first premise.",
+      "clause": "parameter-range",
+      "conclusion": "For each pair meeting these premises the following consequent is the positive assertion of unbounded odd divisibility lengths.",
+      "definitions": "Lean natural numbers represent exactly the possible nonnegative offsets and include every integer step permitted in the article.",
+      "dependencies": "This clause uses the natural number type, natural order, divisibility by four and logical negation from the imported environment.",
+      "hypotheses": "The first step premise encodes at least five. The second premise says that four does not divide the step.",
+      "nonvacuity": "The pair consisting of offset zero and step five meets both premises, so the domain of the universal implication is inhabited.",
+      "quantifiers": "The universal quantifiers choose an arbitrary offset and step before the bound and the witness length are introduced.",
+      "scope_and_credit": "The offset comes from Corollary One dot Five, and the additional step conditions come from Mandal and Mohan in Remark One dot Six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Bound zero already requires a positive witness. The possible solution at length one makes no difference to unboundedness.",
+      "clause": "odd-positive-infinitude",
+      "conclusion": "The same witness is odd, positive by the strict bound, and required by the following conjunct to satisfy the divisibility relation.",
+      "definitions": "A subset of positive integers is infinite exactly when it is unbounded. Lean oddness expresses that the witness has odd parity.",
+      "dependencies": "Natural number order and oddness are supplied by Mathlib. The equivalence between infinitude and unboundedness uses the finiteness of bounded intervals.",
+      "hypotheses": "The bound ranges over all natural numbers independently of the step conditions. The witness must be strictly above that bound.",
+      "nonvacuity": "A finite set of lengths has a natural upper bound, including bound zero for the empty set, so it cannot meet this witness condition.",
+      "quantifiers": "For each admissible parameter pair and every natural bound, the target provides a possibly different witness length.",
+      "scope_and_credit": "The unbounded formulation expresses the infinitude sought in the authors’ general remark. The fixed Trureturing result gives witnesses for one parameter pair.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first index is the offset plus the step. The last index is the offset plus the step multiplied by the witness length.",
+      "clause": "progression-sum-divisibility",
+      "conclusion": "The witness length is the divisor and the Fibonacci sum is the dividend in both the displayed question and the Lean relation.",
+      "definitions": "The displayed sum runs from one through the length. Adding one to the zero-based Lean index produces exactly that range and preserves the summand.",
+      "dependencies": "Mathlib supplies the natural Fibonacci values, finite range sum and natural divisibility. For these nonnegative values integer divisibility has the same meaning.",
+      "hypotheses": "The offset is nonnegative and the step is at least five, so every Fibonacci index in the progression is valid for the natural Fibonacci function.",
+      "nonvacuity": "The witness is positive, so the finite sum contains at least one term and the divisor is positive. The unboundedness condition still applies to this witness.",
+      "quantifiers": "The divisibility conjunct concerns the witness length already chosen for the current offset, step and bound. The summation index ranges over exactly that many terms.",
+      "scope_and_credit": "The summand and direction follow the displayed formula in Remark One dot Six by Mandal and Mohan. The exponent of the Fibonacci term is one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial values fix the indexing convention. An eligible progression starts at a positive index even when its offset is zero.",
+      "clause": "fibonacci-definition",
+      "conclusion": "Each summand therefore evaluates the ordinary Fibonacci number at the index specified in the article.",
+      "definitions": "Mathlib natural Fibonacci has initial values zero and one and the recurrence that adds the two preceding values, as on page one of the paper.",
+      "dependencies": "The imported Mathlib definition of natural Fibonacci supplies the sequence used directly in the target sum.",
+      "hypotheses": "The progression parameters and finite sum indices ensure all calls to the Fibonacci function use nonnegative integer indices.",
+      "nonvacuity": "The two initial values and recurrence determine a unique sequence, and the target evaluates that sequence at every index in the sum.",
+      "quantifiers": "The recurrence applies to every nonnegative index, including every index encountered in a progression sum.",
+      "scope_and_credit": "The sequence definition follows the introduction of the original preprint. The step-five proof is separate from the underlying definition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "11f10f4f8a0bb62f8fccd2ea9d57593f960be69c28770a1529d11a922aba3580",
+  "repository": "lean4human/L4H-20261211-194149-4CA2-MandalMohanOddLengthsForFibonacciProgressionSums",
+  "reviewer_operation": "site-review-6loRa8lonj3_bBHJYMHVeqFn4Glf81KD3G-uPFgmGyE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page one defines the Fibonacci sequence. Corollary One dot Five on page two fixes the nonnegative offset and the arithmetic progression of indices, and the immediately following Remark One dot Six specifies the step restriction, the odd parity, the requested infinitude and the divisibility direction. The four clauses account for all of these elements. The full Lean proposition expresses the positive answer for each admissible pair, using unboundedness to express infinitude.",
+  "source_digest": "4eb46c35d5a9f6ed20b28f7deb02927ba8fa5e7366a6bfb83425a8fe95a782fc",
+  "target_id": "proposition"
+}
