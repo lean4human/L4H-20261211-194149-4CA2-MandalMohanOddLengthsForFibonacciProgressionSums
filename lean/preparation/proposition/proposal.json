@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every pair of integers $r \\ge 0$ and $d \\ge 5$ with $4 \\nmid d$",
+      "id": "parameter-range",
+      "lean_fragment": "∀ r d : ℕ, 5 ≤ d → ¬ (4 ∣ d) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "are there infinitely many odd positive integers $n$ such that",
+      "id": "odd-positive-infinitude",
+      "lean_fragment": "∀ B : ℕ, ∃ n : ℕ, B < n ∧ Odd n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$n \\mid \\sum_{i=1}^{n} F_{r+di}\\,?$$",
+      "id": "progression-sum-divisibility",
+      "lean_fragment": "n ∣ ∑ i ∈ Finset.range n, Nat.fib (r + d * (i + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Fibonacci numbers are defined by $F_0=0$, $F_1=1$ and $F_{j+2}=F_{j+1}+F_j$ for all integers $j\\ge 0$.",
+      "id": "fibonacci-definition",
+      "lean_fragment": "∑ i ∈ Finset.range n, Nat.fib (r + d * (i + 1))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-78355356f8fc0e8e3a014e1bf579479a7742671e",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the question for every nonnegative integer offset and every integer step of at least five that is indivisible by four. For each such pair it asks for an odd length exceeding every prescribed bound that divides the sum of that many terms.",
+      "credit": "Sagar Mandal and Mohan ask the general question in Remark One dot Six of the first version of their preprint. Trureturing established infinitude for offset zero and step five in its fixed Blueprint theorem and accompanying Lean declarations.",
+      "motivation": "Integer arithmetic means of Fibonacci numbers are equivalent to divisibility of the corresponding sum by its length. Mandal and Mohan ask whether the odd-length phenomenon persists for every eligible arithmetic progression of Fibonacci indices.",
+      "statement": "For every pair of integers $r \\ge 0$ and $d \\ge 5$ with $4 \\nmid d$, are there infinitely many odd positive integers $n$ such that\n\n$$n \\mid \\sum_{i=1}^{n} F_{r+di}\\,?$$",
+      "title": "Odd divisibility lengths for Fibonacci sums along arithmetic progressions"
+    },
+    "zh": {
+      "contribution": "形式化目标对非负整数偏移和至少为五且不被四整除的整数步长作全称量化。对每组固定参数，目标要求任给一界都有一个超过该界的奇数长度，且该长度整除相应项数的斐波那契和。",
+      "credit": "一般问题由 Sagar Mandal 与 Mohan 在预印本第一版的备注一点六中提出。Trureturing 在固定版本的 Blueprint 定理及相应 Lean 声明中证明了偏移为零、步长为五时的无穷性。",
+      "motivation": "斐波那契数的算术均值为整数，等价于对应和式能被项数整除。Sagar Mandal 与 Mohan 问的是，对每一组符合条件的等差下标，奇数长度的这种整除现象是否会出现无穷多次。",
+      "statement": "对每一组满足 $r \\ge 0$、$d \\ge 5$ 且 $4 \\nmid d$ 的整数 $r,d$，是否存在无穷多个奇正整数 $n$，使得\n\n$$n \\mid \\sum_{i=1}^{n} F_{r+di}\\,?$$",
+      "title": "等差下标斐波那契和的奇数整除长度"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-194149-4CA2-MandalMohanOddLengthsForFibonacciProgressionSums",
+  "review_scope": {
+    "boundary_cases": "Offset zero and step five are allowed. Step eight is excluded by the divisibility premise and smaller steps are excluded by the lower bound. A witness above a natural bound is positive, and admitting length one leaves infinitude unchanged.",
+    "correspondence": {
+      "conclusion": "For each admissible pair and each natural bound, the target requires an odd length exceeding that bound that divides the sum of the first terms of the progression up to that length.",
+      "correspondence": "A set of positive integer lengths is infinite exactly when it is unbounded. Increasing each zero-based summation index by one gives the consecutive indices from one through the length and preserves the order of divisor and dividend.",
+      "definitions": "The introduction defines the ordinary Fibonacci sequence with initial terms zero and one and each following term the sum of its previous two terms. The target uses the corresponding Mathlib natural Fibonacci function.",
+      "hypotheses": "Corollary One dot Five supplies the nonnegative integer offset. The remark requires an integer step of at least five and excludes multiples of four. The target carries these requirements through the natural domain and the two step premises.",
+      "reviewer": "site-review-6loRa8lonj3_bBHJYMHVeqFn4Glf81KD3G-uPFgmGyE",
+      "scope": "The assertion covers the full question of Mandal and Mohan, with the offset and step fixed separately for each application of unboundedness. The fixed Trureturing theorems establish the offset-zero, step-five specialization.",
+      "source_statement": "Remark One dot Six follows Corollary One dot Five on page two of the first version. It asks for infinitely many odd lengths that divide the sum of Fibonacci terms indexed by each eligible arithmetic progression."
+    },
+    "dependencies": "The target imports Mathlib and uses natural arithmetic and divisibility, oddness, the ordinary natural Fibonacci sequence and finite range sums. The statement itself has no dependency on a proof of the step-five specialization.",
+    "domains": "The offset, step, bound, summation index and length are Lean natural numbers. The step premises and the strict bound implement the integer restrictions of the article, and every Fibonacci index and summand is nonnegative.",
+    "nonvacuity": "Offset zero and step five meet both step conditions. For any eligible parameters the strict bound requires lengths above every prescribed threshold, so any fixed finite collection of divisibility examples is insufficient.",
+    "preparer": "site-publication-78355356f8fc0e8e3a014e1bf579479a7742671e",
+    "reviewer": "site-review-6loRa8lonj3_bBHJYMHVeqFn4Glf81KD3G-uPFgmGyE",
+    "source_sha256": "4eb46c35d5a9f6ed20b28f7deb02927ba8fa5e7366a6bfb83425a8fe95a782fc",
+    "target_digest": "17746daea305d68fd3510dd0677c944330920290717110ab728ab0299021fbe1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sagar Mandal",
+      "Mohan"
+    ],
+    "locator": "Section One, page two, Remark One dot Six, immediately after Corollary One dot Five.",
+    "path": "README.md",
+    "prior_credit": "Sagar Mandal and Mohan posed the general question. Trureturing established infinitude for offset zero and step five.",
+    "revision": "78355356f8fc0e8e3a014e1bf579479a7742671e",
+    "sha256": "4eb46c35d5a9f6ed20b28f7deb02927ba8fa5e7366a6bfb83425a8fe95a782fc"
+  },
+  "source_digest": "4eb46c35d5a9f6ed20b28f7deb02927ba8fa5e7366a6bfb83425a8fe95a782fc",
+  "sources": {
+    "README.md": {
+      "sha256": "4eb46c35d5a9f6ed20b28f7deb02927ba8fa5e7366a6bfb83425a8fe95a782fc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  ∀ r d : ℕ, 5 ≤ d → ¬ (4 ∣ d) →\n    ∀ B : ℕ, ∃ n : ℕ, B < n ∧ Odd n ∧\n      n ∣ ∑ i ∈ Finset.range n, Nat.fib (r + d * (i + 1))\n",
+    "state": "preparing",
+    "target_digest": "17746daea305d68fd3510dd0677c944330920290717110ab728ab0299021fbe1"
+  },
+  "target_id": "proposition"
+}
