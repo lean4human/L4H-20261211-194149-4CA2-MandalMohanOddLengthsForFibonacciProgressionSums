@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-194149-4CA2-MandalMohanOddLengthsForFibonacciProgressionSums",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pair of integers $r \\ge 0$ and $d \\ge 5$ with $4 \\nmid d$, are there infinitely many odd positive integers $n$ such that\n\n$$n \\mid \\sum_{i=1}^{n} F_{r+di}\\,?$$",
+          "title": "Odd divisibility lengths for Fibonacci sums along arithmetic progressions",
+          "value": "A resolution would determine whether the sum over each eligible arithmetic progression of Fibonacci indices is divisible by its length for infinitely many odd lengths."
+        },
+        "zh": {
+          "statement": "对每一组满足 $r \\ge 0$、$d \\ge 5$ 且 $4 \\nmid d$ 的整数 $r,d$，是否存在无穷多个奇正整数 $n$，使得\n\n$$n \\mid \\sum_{i=1}^{n} F_{r+di}\\,?$$",
+          "title": "等差下标斐波那契和的奇数整除长度",
+          "value": "解决此题可以确定，对每个符合条件的等差下标数列，是否有无穷多个奇数长度能够整除相应的斐波那契和。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sagar Mandal",
+          "Mohan"
+        ],
+        "locator": "Section One, page two, Remark One dot Six, immediately after Corollary One dot Five.",
+        "path": "README.md",
+        "prior_credit": "Sagar Mandal and Mohan posed the general question. Trureturing established infinitude for offset zero and step five.",
+        "revision": "78355356f8fc0e8e3a014e1bf579479a7742671e",
+        "sha256": "4eb46c35d5a9f6ed20b28f7deb02927ba8fa5e7366a6bfb83425a8fe95a782fc"
+      },
+      "state": "preparing",
+      "target_digest": "17746daea305d68fd3510dd0677c944330920290717110ab728ab0299021fbe1"
+    }
+  }
 }
